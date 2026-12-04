@@ -29,4 +29,4 @@ The `agent-browser` CLI (Homebrew, Vercel Labs) is the default for browser autom
 - `snapshot -i` for interactive refs; `screenshot <path>`; `set viewport <w> <h>`; `set media dark`.
 - `console`, `errors`, `network requests --filter <pattern>` for console and request checks (e.g. headers, status codes).
 - `a11y`, `vitals` for accessibility and Core Web Vitals.
-- Real mobile Safari: `agent-browser -p ios --device "iPhone 16 Pro" open <url>` drives Safari in the iOS Simulator (needs Xcode). Use it when iOS behaviour matters (PDF viewers, video, Safari quirks). For native iOS apps use XcodeBuildMCP instead.
+- Real mobile Safari: `agent-browser -p ios --device "iPhone 16 Pro" open <url>` drives Safari in the iOS Simulator (needs Xcode). Use it when iOS behaviour matters (PDF viewers, video, Safari quirks).

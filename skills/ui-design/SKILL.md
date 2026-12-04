@@ -1,11 +1,12 @@
 ---
 name: ui-design
 description: >-
-  Platform-neutral UI/UX design for product and marketing surfaces. Use when
-  designing, reviewing, polishing, or hardening visible interfaces: layout,
-  hierarchy, typography, color, states, accessibility, responsive behavior, UX
-  copy, design-system discovery, and AI-slop anti-patterns. Not for API,
-  database, or backend design.
+  Platform-neutral UI/UX design, motion, and interaction polish for product and
+  marketing surfaces. Use when designing, reviewing, polishing, or hardening
+  visible interfaces: layout, hierarchy, typography, color, states,
+  accessibility, responsive behavior, UX copy, design-system discovery, AI-slop
+  anti-patterns, CSS/JS transitions, gestures, drawers, popovers, or animation
+  jank. Not for API, database, or backend design.
 ---
 
 # UI Design
@@ -40,12 +41,7 @@ Load only the references that match the work:
 - Mobile web/PWA viewport, safe-area, keyboard, touch, or browser-chrome bugs (not native apps): [mobile-web.md](references/mobile-web.md).
 - Copy, labels, errors, empty states, or language cleanup: `copy.md`.
 - AI-looking design or recurring model tells: `antipatterns.md` and, for language, `copy.md`.
-
-Adjacent skills:
-
-- `design-engineering`: web animation and interaction implementation details.
-- `ios`, `macos`, `liquid-glass`: platform-specific UI and native conventions.
-- `shadcn`: shadcn/ui component usage.
+- Motion, transitions, gestures, or interaction polish ("animate this", "review animations", "improve how this feels", animation jank): [motion/overview.md](references/motion/overview.md) (routes to `motion/construction.md`, `recipes.md`, `performance.md`, `review.md`, or `improve.md` as needed).
 
 ## Core rules
 

@@ -12,5 +12,6 @@ links; `dotfiles apply` uses existing local content, including edits. This
 repository contains no standalone installer or machine configuration.
 
 The private installer links skills into `~/.agents/skills/`, `~/.claude/skills/`,
-and `~/.pi/agent/skills/`. Changes to linked source files take effect immediately.
+`~/.pi/agent/skills/`, and `~/.gemini/config/skills/`. Changes to linked source
+files take effect immediately.
 Commit and push intended skill changes separately with Git.
