@@ -1,85 +1,63 @@
 ---
 name: implement
-description: Implement a dependency-aware feature spec end to end using adversarial implementation waves, verification fan-out, repair, final gates, review with a bounded fix loop, rebase, and push or PR merge. Use with a specs/ path or GitHub issue number, optionally `auto`.
+description: Build a behavior spec end to end - one lead plans from the code, a few builders work at once on one branch with quick checks, then one review, one full test and one push or PR merge. Use with a GitHub issue number or specs/ path, optionally `auto`.
 ---
 
 # Implement
 
-Execute a spec from plan to shipped code. The parent owns product judgment, spec truthfulness, integration, commits, PRs, and final claims.
+Take a spec to shipped code. The spec says what must be true; you decide how. The lead (you) owns the plan, product judgment, integration, commits and final claims.
 
-> Production work: respect Non-Goals, Constraints, Decisions, Ruled Out approaches, project instructions, and dependency policy. Ask rather than guess.
+> Production work: respect the spec's decisions, "Must never happen", "Not included", and project instructions. Never add or upgrade a dependency without the user's approval.
 
-**Input:** $ARGUMENTS — a spec path or GitHub issue number, optionally followed by `auto`. Without `auto`, stop for approval before shipping. With `auto`, ship without stopping unless a risk trigger fires (see Finish).
+**Input:** $ARGUMENTS — a GitHub issue number or spec path, optionally followed by `auto`. Without `auto`, stop for approval before shipping. With `auto`, ship without stopping unless a risk trigger fires (see Finish).
 
-For issue claims, checkpoints, parent/sub-issue status and verified closure, use [github-issues](../github-issues/SKILL.md). Read the complete selected spec before implementation.
+For issue claims, checkpoints and verified closure, use [github-issues](../github-issues/SKILL.md).
 
-## Initialize
+## Start
 
-1. Read the entire file, or fetch an open issue with `gh issue view`. Read every Relevant File and named prior-art/test helper.
-2. Validate the task graph: stable IDs, dependencies, write boundaries, contracts, proof, ownership, and done conditions. For legacy specs, derive this graph explicitly before dispatch; stop on unsafe ambiguity.
-3. Check project instructions and required gates/UI verification.
-4. If the spec depends on another spec, confirm that spec is merged into the default branch and rebase onto it before starting; otherwise stop and report the blocker.
-5. Reuse the current feature branch or create one when on the default branch. For an issue, name it `<issue-number>-<short-slug>` so review can find the spec. Push the default branch only in the direct-to-main ship step below. Never force-push the default branch.
-6. Determine the ship mode from repository instructions: **direct-to-main** when they say to work on and push to the default branch without pull requests; otherwise **PR**.
-7. Never install dependencies, alter scope/constraints/decisions, or make a major architecture change without user approval.
+1. Read the whole spec and its comments, the project instructions and the code it touches.
+2. If it can't ship until other unfinished work lands, say so and stop, unless the user wants it built ahead. Finished code that waits goes stale.
+3. Write yourself a short plan: the shape of the change, who does what, the riskiest part, and the checks that will prove each "Done when". Keep it out of the spec.
+4. Reuse the current feature branch or create `<issue-number>-<short-slug>`, so review can find the spec. Push the default branch only in the direct-to-main ship step below.
 
-## Dependency-wave loop
+**Names in a spec are hints.** When a file, function or step in it doesn't match the code, follow the code and the intended behavior, and carry on. The exceptions are binding: "Risky steps" (a migration, its rollout and its undo) and interfaces other clients depend on. If one of those can't be done as written, stop and ask.
 
-Execution follows dependencies, not sprint or textual order. Sprints remain human milestones.
+**Older, longer specs** list files, steps, write boundaries and task graphs. Their goals, decisions, constraints, required proof and behavior still bind; the rest is background. Before building:
 
-### 1. Establish barriers and readiness
+1. Reuse the issue's `## Working brief` comment if it has one. Otherwise write one in the short format from `../spec/SKILL.md`.
+2. Carry over every behavior, constraint, known limit and risk, or list it under "Left out" with the reason. Check what changed in the code since the spec was written, because some of it may no longer be true.
+3. Challenge it once with `../spec-review/SKILL.md`, then post it as a comment. Don't edit the issue body: that can undo a recorded approval.
 
-Stabilize shared contracts before consumers. Identify every incomplete task whose dependencies are satisfied. A set is wave-safe only when its write boundaries do not overlap and shared/generated/registration/integration files have one declared owner.
+The brief is your reading, not an approval. The approved body wins wherever they differ on behavior. Anything the brief adds is undecided until the user answers it, so take those questions to them and build the rest meanwhile. Use the body's task names in records and commits.
 
-Do not stack a new dependency wave on an unverified contract barrier. Tasks that cannot independently reach a coherent boundary belong in one serial lane.
+**When the spec doesn't answer something:** if nobody using the product would notice, decide and move on. If they would, look for a stated rule, product document or existing behavior that answers it. If none does, ask, batching questions and continuing with everything else. List every such choice people would notice in the report. The repository's approval rules decide which ones you may make yourself, and one they don't allow blocks an automatic push.
 
-### 2. Dispatch implementation
+## Build
 
-For two or more safe ready tasks, launch one bounded Code agent per task concurrently. Each gets the task ID, goal, repository-relative write boundary, context, proof/stop conditions, and verification mode `deferred`. For one task, use one Code agent or implement directly.
+1. **Do the riskiest part first,** end to end and as thin as possible, on the real thing: a real device or simulator, a real database, a real upload. A wrong design shows up here or late.
+2. **Settle the shared pieces** (data shapes, interfaces between parts) yourself before splitting the work.
+3. **Split only where parts are truly separate.** Two to four `Code` agents at once is the normal limit; one is fine. Give each the outcome, the relevant spec rows, a write boundary that overlaps nobody else's, the shared pieces, and a focused check. You choose the boundaries from the code as it is now. For screens, include the prototype image and the project's design document.
+4. **Quick checks only while building:** compile, types, and the tests for the code being changed. No full suites, and no separate review per part.
+5. Read the combined diff when the builders finish. Wire it together, run generators, and look for contradictions between parts, missing registration and unhandled "What happens when" rows.
 
-For user-facing UI tasks, render the spec's prototype to an image first and give each worker the image path, the project design contract (for example `DESIGN.md`), and the layout rules in words; point workers at the prototype, not at another platform's implementation, as the visual source.
+After two failed attempts at the same problem, stop retrying and find the cause.
 
-Workers own production code and tests only. With deferred verification they do not run gates. They do not update the spec/issue, shared contracts outside their boundary, commits, PRs, or product decisions.
-
-### 3. Fan in and inspect adversarially
-
-Wait for every writer in the wave to stop. Then the parent:
-- inspects actual aggregate status and diff, not worker summaries
-- verifies boundaries, contracts, tests, wiring assumptions, error paths, and done conditions
-- looks for cross-task contradictions, missing registration, generated drift, unsafe assertions, and hidden scope changes
-- has the declared integration owner (or the parent) perform shared wiring and generators after writers stop
-
-Update task/issue checkboxes only when the aggregate diff makes them true. Record material approved changes; keep product and scope decisions with the parent/user.
-
-### 4. Verify with fresh eyes
-
-Run targeted contract/wave proof, preserving all project-specific UI verification. For UI changes, compare final screenshots side by side with the rendered prototype; layout drift fails verification even when behavior passes. Launch fresh Verify agents after implementation fan-in; they must inspect/run the relevant focused proof without trusting writer reports.
-
-Cluster failures by non-overlapping ownership. Dispatch focused repair agents with the symptom, evidence, boundary, and expected proof, then rerun only failed checks plus affected contract proof. After two repair attempts for the same symptom, stop blind retries and require root-cause diagnosis before more edits.
-
-Advance dependents only after their contract barrier is verified. Repeat until no incomplete task is ready or work is complete. If incomplete tasks remain with none ready, report the dependency/blocker rather than improvising.
-
-## Gates and commits
-
-- Replace blanket per-sprint full gates with targeted task, contract, and wave proof.
-- Run the repository's complete required gates once after all waves and integration are green. Preserve project-specific requirements, including required pre-commit gates and web/iOS UI verification.
-- Commit only at meaningful integrated green boundaries, never per worker. Workers never stage files; the parent stages explicit paths for each commit and checks `git diff --cached --stat` before committing. Follow the repository's commit and push rules (its `AGENTS.md`).
-- After each commit, back up the feature branch with a normal `git push -u origin <branch>`. Do not rebase until Finish, so backup pushes never need force.
-- If final gates fail, use the same fresh verification, ownership clustering, repair, and diagnosis rules; rerun failed checks before the final suite as needed.
+Commit at points that work, staging explicit paths. Follow the repository's commit rules. Back up the branch with a normal push. Don't rebase until Finish.
 
 ## Finish
 
-### 1. Spec walk
+### 1. Walk the spec
 
-Walk every Verification criterion, mark only confirmed checkboxes, and ensure material changes are recorded in the spec or issue.
+Check every "What happens when" row, "Must never happen" and "Done when" against the running product or a test. Record what you confirmed in a comment or the final report, not by ticking boxes in the issue body, since an edit there can undo a recorded approval. For screens, compare screenshots side by side with the prototype. Give this to fresh `Verify` agents when it is large.
 
-### 2. Review and fix loop
+### 2. Review once, then fix everything together
 
-Run the canonical `review` skill once on the branch with the spec. Then:
+Run the canonical `review` skill once on the branch with the spec, before the full gates. Then:
 
-1. Fix every `fix` finding (directly or with bounded Code agents) and commit the fixes.
-2. Re-check only the fix commits: launch one fresh `ReviewCorrectness` over the fix-commit range with the list of findings they address. It answers only whether each fix resolves its finding and whether the fix introduces a regression; it does not hunt the rest of the branch.
-3. A fix that fails the re-check gets one more attempt and re-check. After that, report it as unresolved.
+1. If several findings share a cause, such as a missing rule, fix the rule, not each case.
+2. Fix every `fix` finding in one pass and commit.
+3. Re-check only the fix commits: launch one fresh `ReviewCorrectness` over the fix-commit range with the list of findings they address. It answers only whether each fix resolves its finding and whether the fix introduces a regression; it does not hunt the rest of the branch.
+4. A fix that fails the re-check gets one more attempt and re-check. If that fails too, stop and rethink the design or take the decision to the user. Don't start another round.
 
 Never run a second full review. Discard `dropped` findings and anything new the re-check raises outside the fix commits.
 
@@ -87,7 +65,9 @@ For each `issue` finding, search existing issues first (`gh issue list --search`
 
 ### 3. Prepare to ship
 
-- **Direct-to-main:** `git fetch`, rebase onto `origin/<default>`, then rerun the complete required gates. If a conflict requires choosing between behaviors, stop and report it. Give any conflict resolution you make the same narrow re-check as a fix.
+Run the repository's complete required gates once, on the final code, including its UI and device checks. This is the one full test.
+
+- **Direct-to-main:** `git fetch` and rebase onto `origin/<default>` before those gates. If the default branch moves afterwards, rebase and rerun what the repository's rules ask for, or all of them when it has none. If a conflict requires choosing between behaviors, stop and report it. Give any conflict resolution you make the same narrow re-check as a fix.
 - **PR:** push the branch normally and invoke the canonical PR skill, passing the spec path or issue number (`Closes #N` for issues). Do not rebase locally.
 
 ### 4. Check-in
@@ -95,7 +75,7 @@ For each `issue` finding, search existing issues first (`gh issue list --search`
 Without `auto`, stop here. Report the outcome, review results, gates, proposed issues, and what shipping will do, then wait for approval.
 
 With `auto`, stop the same way only when a risk trigger fires:
-- the diff changes payment, billing, authentication, or permission behavior (moving a check without changing who can do what, with tests proving the same outcomes, is not a change), or touches database migrations or data deletion, secrets or environment configuration, or deploy/infrastructure files
+- the diff changes payment, billing, authentication, or permission behavior (moving a check without changing who can do what, with tests proving the same outcomes, is not a change), or touches database migrations or data deletion, dependencies or lockfiles, secrets or environment configuration, or deploy/infrastructure files
 - the diff touches paths that repository instructions mark as requiring sign-off
 - a `fix` finding with impact score 8+ remains unresolved
 

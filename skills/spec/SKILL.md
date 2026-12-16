@@ -1,123 +1,86 @@
 ---
 name: spec
-description: Interview the user on open decisions, then create a structured GitHub Issue spec for dependency-aware agent implementation. Use when planning implementation work before /implement.
+description: Interview the user on open decisions, then create a short behavior spec as a GitHub Issue, covering outcomes, anti-goals and what happens when things go wrong. Use when planning implementation work before /implement.
 ---
 
 # Create Spec
 
-This skill owns the canonical final structure and publishing rules. Publish as a GitHub Issue by default; write `specs/*.md` only when explicitly requested.
-
-> This work may deploy to real users. Think defensively. Ask about genuine product decisions; answer codebase questions yourself.
+A spec says what must be true for the people using the product. The agent that builds it reads the code and chooses the files, steps and structure. Publish as a GitHub Issue by default; write `specs/*.md` only when explicitly requested.
 
 **Input:** $ARGUMENTS
 
-For GitHub backlog placement, parent/sub-issue links and resumable ownership, use [github-issues](../github-issues/SKILL.md). Preserve this skill's full implementation-spec structure.
+For backlog placement, parent and sub-issue links and ownership, use [github-issues](../github-issues/SKILL.md).
+
+## Length
+
+Aim for 1,000 words and stop at 1,500, not counting an embedded prototype. Over that, either it describes code, or it is two specs. Never cut a behavior, a decision or a risk to fit: split instead.
 
 ## Research
 
-Before drafting, identify contracts, generated/registration files, integration points, failure modes, and project-specific gates.
+Read enough code to know what happens today, what the change could break, and which decisions are real. Put only the conclusions that change behavior or risk in the spec, not the research.
 
 ## Interview
 
-Resolve the decisions only the user can make before drafting. Keep notes in the conversation; there is no working document.
+Resolve the decisions only the user can make.
 
-- Answer anything the codebase can answer yourself. Ask the user only about intent, priorities, and trade-offs.
-- Ask one consequential question at a time, with your recommended answer and why. Batch only trivial clarifications.
-- Resolve dependent decisions before opening unrelated ones. Challenge assumptions when the requested mechanism may not match the desired outcome.
-- For non-trivial features, cover UI states (empty, loading, error), data flows, persistence, background work, lifecycle states and transitions, affected features, permissions, failure modes, data integrity, and rollout. Ask only where the answer would change scope, architecture, contracts, or the task graph.
-- If discussion can't settle a UI decision or another material uncertainty, propose a prototype and get approval. An approved UI prototype becomes part of the spec (see Quality rules).
-- Stop asking once the remaining questions wouldn't change the spec; say so and offer to draft.
-- If the user says to wrap up ("enough", "just write it", "draft it"), stop immediately. Use your recommended answers for anything still open and list them as assumptions in `Decisions & Trade-offs` so they are visible in the issue.
+- Answer anything the code can answer yourself. Ask about intent, priorities and trade-offs.
+- Ask one consequential question at a time, with your recommended answer and why. Batch trivial ones.
+- Walk the situations in "What happens when" with the user wherever the answer is theirs: losing work, deleting, money, access, what someone else sees.
+- If discussion can't settle a screen, propose a prototype and get approval.
+- Stop when the remaining questions wouldn't change the behavior. If the user says to wrap up, use your recommended answers and mark them as assumptions under Decisions.
 
-## Canonical format
+## Format
 
 ```markdown
-# [Feature Name]
+# [What people will be able to do]
 
 ## Goal
-[Outcome]
+[The outcome, in the words of someone using it. Why now, in a sentence.]
 
-## Non-Goals
-- [Explicit exclusion]
+## What people see
+- [Each screen or moment: what is there, and what it shows when empty, loading, offline or failed, where those apply]
 
-## Context
-**What:** ...
-**Why:** ...
+## What happens when
+| Situation | What must happen |
+|---|---|
+| [Two things at once, a refusal, a retry, no connection, a restart, missing permission, a deleted parent] | [What the person sees and what happens to their data] |
 
-## Constraints / Invariants
-- [Non-negotiable boundary]
+## Must never happen
+- [Anti-goal: a result that makes this a failure even if everything else works]
 
-## Decisions & Trade-offs
-- [Decision] — [rationale]
+## Not included
+- [What someone might reasonably expect here and won't get, including a known limit they will notice]
 
-## Ruled Out
-- [Rejected approach] — [reason]
+## Decisions
+- [Decision] — [why]. [The user's words and date, when they made it. "Assumption" when they didn't.]
 
-## Prior Art / Blessed Patterns
-- `path` — [pattern to reuse]
-
-## Architecture
-[Solution shape, stable contracts, and shared integration points. For non-trivial cross-module behavior, include a compact current → proposed execution flow; at important boundaries, name input/output types and effect/failure ownership. For behavior with a lifecycle, retries, or cancellation, include a state and transition table covering failure and terminal states. List type fields only for new or changed shared contracts.]
-
-## Relevant Files
-- `path` — [why relevant]
+## Risky steps
+- [Only when there is one: a migration with every table and column it adds, a data rewrite, sign-in, permissions, billing, permanent deletion, or a contract another client depends on. How it ships and how it is undone. Include a step that is already live when this work makes it harder to undo.]
 
 ## Tasks
+- **[ID]: [outcome].** [Needs [ID], only when it truly cannot start without it]
 
-### Sprint 1: [Human milestone]
+## Done when
+- [ ] [Something a person or a test can observe]
 
-#### Task TASK-ID: [Name]
-[Outcome and why]
-
-**Depends on:** [TASK-ID, ... | none]
-**Write boundary:** [`repo/relative/path/**`, ...]
-**Produces:** [contract or integration point | none]
-**Consumes:** [contract or integration point | none]
-**Shared/generated ownership:** [owned files/integration step | none]
-**Risk:** [low | medium | high]
-**Primary proof boundary:** [none | unit | integration | e2e]
-
-**Required proof:**
-- [Runnable behavior proof, or "Mechanical change; no behavior proof required"]
-
-**Done when:**
-- [ ] [Specific verifiable outcome]
-
-## Risks & Rollback
-- **Risk:** ...
-- **Rollout:** ...
-- **Rollback:** ...
-
-## Verification
-- [ ] [User outcome or repository acceptance criterion]
+## Starting points
+[Optional, at most five: existing behavior to copy or a trap that is easy to miss. Hints, not instructions: where they disagree with the code, the code is right.]
 ```
 
-## Task graph rules
+Leave out a section with nothing to say.
 
-- Give every task a stable ID and explicit `Depends on`, including `none`.
-- Dependency readiness—not textual or sprint order—controls execution. Sprints are optional human milestones, not orchestration barriers.
-- Choose repository-relative write boundaries narrow enough to reveal safe concurrency. Dependency-ready tasks must not overlap boundaries.
-- Declare produced/consumed contracts and shared integration points. Stabilize shared contracts before dependent work.
-- Assign exactly one owner for every shared, generated, registration, and final integration file. Other tasks consume that owner's result rather than editing the same surface.
-- Combine tasks that cannot independently reach a coherent, provable boundary, or model them as one explicit serial dependency lane.
-- Ensure each task's primary proof can run when the task becomes ready. If proof requires a successor, combine the work or declare that successor dependency and integration ownership.
-- Do not add redundant `Can run in parallel with` lists; readiness follows from dependencies, contracts, and boundaries.
+## Rules
 
-## Quality rules
+- **Behavior, not code.** No line numbers, function names, file lists, write boundaries, type fields or step-by-step instructions. They go stale, and a builder who meets a different name loses time deciding which one is right. Two exceptions are exact and binding: "Risky steps", and an interface something outside this work depends on.
+- **"What happens when" is the heart of it.** Cover every situation that applies: no connection, interrupted halfway, sent twice, refused by the server, changed or deleted elsewhere, undone or restored, permission or plan lost, very large or very many. State the rule that decides a whole group of cases before listing exceptions.
+- **Tasks are outcomes someone could check,** not layers or files. Most specs need one to four. Add a dependency only when the work truly can't start, because each one forces waiting.
+- **Follow the repository's product and design documents** (for example `PRODUCT.md`, `DESIGN.md`), and say in a sentence which of their rules this touches.
+- **An approved prototype is binding** for layout, hierarchy, density and copy. Embed it in a collapsed `<details>` block and settle any disagreement with the text before publishing.
+- New external dependencies need the user's approval, recorded under Decisions.
+- If it can't start until other unfinished work lands, say so in the first line.
 
-- Write breadcrumbs, not implementation code. Keep execution flows to important boundaries.
-- One canonical proof boundary per behavior.
-- Preserve project-specific gates and required UI verification in `Verification`.
-- Require user approval for new external dependencies.
-- Confirm every path in Relevant Files and write boundaries exists and is tracked (`git ls-files`, `git check-ignore`). Generated or ignored artifacts get a regeneration step, not an owner.
-- Back every claim about current behavior ("X is ungated today", "Y always has a link") with the code that shows it.
-- When a spec builds on another unmerged spec, name it in `Context` as `Depends on spec: #N (must be merged first)`.
-- For user-facing UI, cite the project's design contract (for example `DESIGN.md`) and embed the user-approved prototype. The prototype is binding for layout, hierarchy, density, and copy; implementations swap in real components and tokens but do not restructure it. Never label it "reference only" or let spec text silently override it; if text and prototype disagree, resolve that before publishing. Also state the layout in words (containers or none, row structure, what expands where). `Verification` must require rendering the prototype and comparing final screenshots side by side with it.
+## Challenge, then publish
 
-Stress-test the draft, incorporate resolved risks, then use `../spec-review/SKILL.md` for independent review. Apply mechanical fixes; discuss scope, product, dependency, constraint, or architecture changes.
+Have it challenged once with `../spec-review/SKILL.md`. Fix the gaps the code or an existing decision answers; take the rest to the user in one batch. Don't run a second round.
 
-## Publish
-
-Create the `spec` label if needed and publish with `gh issue create --body-file`; avoid shell-quoting large Markdown. Embed prototype HTML in a collapsed `<details>` code block and keep the issue body under GitHub's 65,536-character limit. For explicitly requested local output, write `specs/YYYY-MM-DD-<slug>.md` instead.
-
-Report the URL/path and suggest `/implement <issue-or-path>`.
+Create the `spec` label if needed and publish with `gh issue create --body-file`. Keep the body under GitHub's 65,536 characters. Report the URL, the "What happens when" table and any assumptions, and suggest `/implement <issue>`.
