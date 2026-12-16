@@ -28,9 +28,10 @@ Check against the code as it is now. When the spec is older than recent changes 
 3. **Does it contradict itself,** an existing decision, the product or design rules, or what the code does today?
 4. **Is a decision hidden?** Something the builder would have to choose that people would notice.
 5. **Is a risky step missing or vague?** Migrations, data rewrites, sign-in, permissions, billing, permanent deletion, contracts other clients use.
-6. **Is it too prescriptive?** Flag file names, steps and structure that tell the builder how, dependencies that aren't real, and anything that can go without changing the outcome. "Risky steps" and interfaces other clients use should be exact, so never flag those.
+6. **Is it too prescriptive?** Flag file names, steps and structure that tell the builder how, dependencies that aren't real, and anything that can go without changing the outcome. "Risky steps", "Lifecycle" and interfaces other clients use should be exact, so never flag those.
 7. **Could someone check "Done when"** by watching the product or running a test?
-8. **For a brief drawn from a longer spec:** which behavior, limit, protection or risk was dropped without saying so?
+8. **If it has a lifecycle,** does every event have an answer in every state, including late, repeated, after a restart and after a cancel? Does it fit the state machine the product already has? Work with a lifecycle and no state table isn't ready.
+9. **For a brief drawn from a longer spec:** which behavior, limit, protection or risk was dropped without saying so?
 
 Don't ask for implementation detail, file lists or a task graph. Leaving those out is intended.
 

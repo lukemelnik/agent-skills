@@ -20,7 +20,7 @@ For issue claims, checkpoints and verified closure, use [github-issues](../githu
 3. Write yourself a short plan: the shape of the change, who does what, the riskiest part, and the checks that will prove each "Done when". Keep it out of the spec.
 4. Reuse the current feature branch or create `<issue-number>-<short-slug>`, so review can find the spec. Push the default branch only in the direct-to-main ship step below.
 
-**Names in a spec are hints.** When a file, function or step in it doesn't match the code, follow the code and the intended behavior, and carry on. The exceptions are binding: "Risky steps" (a migration, its rollout and its undo) and interfaces other clients depend on. If one of those can't be done as written, stop and ask.
+**Names in a spec are hints.** When a file, function or step in it doesn't match the code, follow the code and the intended behavior, and carry on. The exceptions are binding: "Risky steps" (a migration, its rollout and its undo), "Lifecycle" (states, events, what is always true and who wins) and interfaces other clients depend on. If one of those can't be done as written, stop and ask.
 
 **Older, longer specs** list files, steps, write boundaries and task graphs. Their goals, decisions, constraints, required proof and behavior still bind; the rest is background. Before building:
 
@@ -29,6 +29,12 @@ For issue claims, checkpoints and verified closure, use [github-issues](../githu
 3. Challenge it once with `../spec-review/SKILL.md`, then post it as a comment. Don't edit the issue body: that can undo a recorded approval.
 
 The brief is your reading, not an approval. The approved body wins wherever they differ on behavior. Anything the brief adds is undecided until the user answers it, so take those questions to them and build the rest meanwhile. Use the body's task names in records and commits.
+
+**Anything with a lifecycle** (syncing, uploads, playback, payments, signing, retries, cancelling): read [state-machines](../state-machines/SKILL.md) and the repository's own guide to that system before planning.
+- Extend the state machine that is already there, through its own transitions. Never work around it with a separate flag, a second queue or a status check somewhere else.
+- If the spec has no state table and the work adds or changes states, write one first, with every event in every state. Cells the existing rules answer are yours to fill; the rest are questions for the user.
+- Test every cell you add or change, including events that arrive late, twice or after a restart.
+- One lead or one builder owns the state machine. Others use it.
 
 **When the spec doesn't answer something:** if nobody using the product would notice, decide and move on. If they would, look for a stated rule, product document or existing behavior that answers it. If none does, ask, batching questions and continuing with everything else. List every such choice people would notice in the report. The repository's approval rules decide which ones you may make yourself, and one they don't allow blocks an automatic push.
 
