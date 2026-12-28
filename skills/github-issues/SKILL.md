@@ -36,7 +36,7 @@ Never record progress by editing the issue body: that re-uploads the whole spec 
 
 Reference the issue in every commit (`Refs #N`, or `Refs: none`), so landed work shows even without a checkpoint.
 
-A silent or lost conversation does not prove its work stopped. Compare its checkpoint with the commits and branch, and coordinate before reassigning the same files.
+A silent or lost conversation does not prove its work stopped. Compare its checkpoint with the commits and branch, and coordinate before reassigning the same files. Never overwrite its uncommitted work.
 
 ## Closing
 
@@ -45,3 +45,4 @@ A silent or lost conversation does not prove its work stopped. Compare its check
 - Closed children don't prove the parent is done; check its own remaining conditions.
 - Use "not planned" for rejected, parked, duplicate or replaced work, and name the successor.
 - After an ambiguous write, read back before retrying.
+- When moving the user's reminders into issues, confirm each issue holds the detail before removing its reminder. Remove only the items they authorized, and a list only when they say so.

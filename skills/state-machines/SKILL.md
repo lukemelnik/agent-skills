@@ -13,6 +13,7 @@ Before coding, write a table of states, events and transitions, including failur
 
 - **Compare-and-set.** `UPDATE ... SET status = :next WHERE id = :id AND status = :expected`. Zero rows means you lost the race, so run no effects.
 - **Stale async results.** Tag async work with an attempt ID and ignore results from a cancelled or replaced attempt.
+- **Effects that must not be lost.** A crash after the commit skips them, so use the project's outbox or equivalent.
 - **Existing rows.** When states change, account for rows already stored and for older code still reading them during rollout.
 
 Give every non-terminal state a way out (timeout, retry or recovery job) so a crash cannot strand a record.

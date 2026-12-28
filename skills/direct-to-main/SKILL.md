@@ -11,7 +11,7 @@ There are no pull requests here, even when another skill has a pull request step
 
 - The work is finished, reviewed once and tested with the checks the repository names. If a screen changed, you've looked at it running.
 - Commits are Conventional Commits whose body says why and what you checked.
-- Rebase on the latest `origin/main` and push from a clean worktree with `git push origin HEAD:main`. If `main` moved, rebase and push again. Never force-push `main` or bypass a hook.
+- Rebase on the latest `origin/main` before the final checks, and push from a clean worktree with `git push origin HEAD:main`. If `main` moved, rebase, rerun the checks and push again. Never force-push `main` or bypass a hook.
 
 **Ask the owner first, and only, when a change:**
 

@@ -30,7 +30,7 @@ Create `.asc/shots.settings.json`:
   },
   "upload": {
     "version_localization_id": "",
-    "device_type": "IPHONE_65",
+    "device_type": "IPHONE_67",
     "source_dir": "./screenshots/v1/final"
   }
 }
@@ -95,7 +95,7 @@ asc screenshots review-approve --all-ready --output-dir "./screenshots/review"
 asc screenshots upload \
   --version-localization "LOC_ID" \
   --path "./screenshots/v1/final" \
-  --device-type "IPHONE_65" \
+  --device-type "IPHONE_67" \
   --output json
 
 # List/validate
