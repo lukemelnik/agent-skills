@@ -1,31 +1,33 @@
 # App Store screenshots
 
-One method: real captures, one generated wide scene of three phones, then `scripts/slice_panoramic.py` cuts the scene into panels and draws the headlines itself. The text is exact and the fonts are the app's own. Everything for a set lives in `screenshots/<version>/` in the app's repository.
+Real captures placed in a web page you write, photographed by the headless browser. No image generator: one redraws the app and garbles its text. The page, the captures and the build script live in `screenshots/` in the app's repository. Keep one current set; Git has the old ones.
 
-1. **Headlines.** From the app and its listing, draft 3 pairs of one big word and a short line under it ("SPLITS" / "BEFORE THE SONG BLOWS UP"). The first carries the main reason to download. The user approves the exact text.
-2. **Capture** each screen that proves a headline into `raw/`, with realistic data and no empty, loading or debug states. Set a clean status bar first:
+1. **Headlines.** Draft one short headline per panel from the app and its listing, the main reason to download first. The user approves the exact text.
+2. **Sample data.** Fill the simulator from a script the repository keeps, so every retake shows the same realistic data. No empty, loading or debug states.
+3. **Capture** each screen that proves a headline into `raw/`. The capture already includes the Dynamic Island.
 
    ```bash
-   xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged \
+   xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged \
      --batteryLevel 100 --cellularBars 4 --wifiBars 3 --operatorName ""
-   xcrun simctl io "$UDID" screenshot screenshots/<version>/raw/01.png
+   xcrun simctl io "$SIM" screenshot screenshots/raw/practice.png
    ```
 
-3. **Wide scene.** Generate one image of three phones showing the raw captures, with the prompt in [layouts/centered-spread.md](layouts/centered-spread.md), and save it as `enhanced/panoramic.png`. This is the only generated step, and it needs an image tool that takes the captures as references. Without one, stop and ask the user for the image. Compare every phone's screen with its capture and reject a scene where the app was redrawn or changed.
-4. **Config.** Write `config.md` beside it. Font paths are relative to where you run the script; a font it can't find is silently replaced by a system font, so look at the result.
+4. **Page.** Write `template.html`: a 1290x2796 body with one section per panel, shown by `?shot=N`. Use the app's own colours and its real font files. Draw the phone in CSS around the untouched capture: a dark rounded border and a shadow, nothing more. A panel may show something other than a phone, such as a big headline over a list, or art rendered by the app's own views. Base the layouts on store pages you can link to.
+5. **Render** with a `build.sh` beside the page:
 
-   ```md
-   style: centered-spread
-   font_big: path/to/Bold.ttf
-   font_small: path/to/Regular.ttf
-
-   ## 01
-   panel: 1
-   raw: raw/01.png
-   big: SPLITS
-   small: BEFORE THE SONG BLOWS UP
+   ```bash
+   ab() { agent-browser --session shots --allow-file-access "$@"; }
+   ab set viewport 1290 2796 1
+   for n in 1 2 3 4 5; do
+     ab open "file://$here/template.html?shot=$n"
+     ab wait --load load
+     ab eval "document.fonts.ready.then(() => 1)"
+     ab screenshot "$here/final/0$n.png"
+   done
+   ab close
    ```
 
-5. **Slice.** `python3 <this skill>/scripts/slice_panoramic.py --version-dir screenshots/<version>` writes `final/01.png` and so on at 1290x2796 (`--display 6.9` for 1320x2868). It needs Pillow; `--help` lists the rest, and the sizing keys are in the script's `Config`.
-6. **Check** every panel for clipped text and a cut-off phone, then show the user.
+6. **Check** every panel at full size for clipped text and a missing font, then show the user.
 7. **Upload**, if asked, from `final/`: see [../asc/screenshots.md](../asc/screenshots.md).
+
+The website uses the same captures, resized, in the same CSS phone. A crop that sits straight on a background of the app's colour must be saved lossless, or a faint square shows.

@@ -6,7 +6,7 @@ Agent-driven screenshot workflow: build and launch with Xcode CLI, drive UI with
 - Settings file: `.asc/shots.settings.json`
 - Capture plan: `.asc/screenshots.json`
 - Raw screenshots dir: `./screenshots/raw`
-- Composed panels: `screenshots/<version>/final`
+- Composed panels: `screenshots/final`
 
 ## 1) Create settings JSON
 

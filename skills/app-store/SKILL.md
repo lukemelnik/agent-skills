@@ -14,7 +14,7 @@ Load only the area the task needs.
 | App Store Connect CLI (`asc`): upload builds, TestFlight, metadata, localizations, pricing, release notes from git, ASO keyword audits | [references/asc/overview.md](references/asc/overview.md) |
 | Code signing, entitlements, Hardened Runtime, notarization, `xcodebuild archive`/`exportArchive`, DMG/pkg, Sparkle, CI upload | [references/release/overview.md](references/release/overview.md) |
 | Pre-submission App Store Review rejection audit (PASS/FAIL/WARNING checklist) | [references/review/overview.md](references/review/overview.md) |
-| App Store screenshots (headlines, simulator captures, one generated wide scene, `slice_panoramic.py`) | [references/screenshots/overview.md](references/screenshots/overview.md) |
+| App Store screenshots (headlines, simulator captures, a web page photographed by the browser) | [references/screenshots/overview.md](references/screenshots/overview.md) |
 | Ethical iOS onboarding flows, questionnaires, copy, permission priming, paywall-adjacent onboarding | [references/onboarding/overview.md](references/onboarding/overview.md) |
 | Post-launch organic growth strategy, App Store Connect funnel diagnosis, single-variable experiments | [references/growth/overview.md](references/growth/overview.md) |
 
@@ -29,4 +29,3 @@ Load only the area the task needs.
 ## Bundled Scripts & Assets
 
 - `scripts/collect_release_changes.sh` — collect git commit/file history since last tag for What's New release notes.
-- `scripts/slice_panoramic.py` — cut the wide scene into App Store panels and draw the headlines.
