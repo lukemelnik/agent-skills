@@ -56,24 +56,19 @@ Commit at points that work, staging explicit paths. Follow the repository's comm
 
 Check every "What happens when" row, "Must never happen" and "Done when" against the running product or a test. Record what you confirmed in a comment or the final report, not by ticking boxes in the issue body, since an edit there can undo a recorded approval. For screens, compare screenshots side by side with the prototype. Give this to fresh `Verify` agents when it is large.
 
-### 2. Review once, then fix everything together
+### 2. Review once
 
-Run the canonical `review` skill once on the branch with the spec, before the full gates. Then:
+Start one fresh `Review` agent on the branch with the spec, before the full gates. It fixes what it finds and commits; nothing else writes in the checkout meanwhile. Where that role isn't installed, start any fresh agent on the strongest model with the same brief: find what would really hurt someone using the product, fix it simply, and add a test only when the fault could easily come back.
 
-1. If several findings share a cause, such as a missing rule, fix the rule, not each case.
-2. Fix every `fix` finding in one pass and commit.
-3. Re-check only the fix commits: launch one fresh `ReviewCorrectness` over the fix-commit range with the list of findings they address. It answers only whether each fix resolves its finding and whether the fix introduces a regression; it does not hunt the rest of the branch.
-4. A fix that fails the re-check gets one more attempt and re-check. If that fails too, stop and rethink the design or take the decision to the user. Don't start another round.
+There is no second look, unless a fix changes sign-in, permissions, billing or stored data. Then one read-only reviewer checks only that fix. Never start a third: a fix that still fails goes to the user, or the design is rethought.
 
-Never run a second full review. Discard `dropped` findings and anything new the re-check raises outside the fix commits.
-
-For each `issue` finding, search existing issues first (`gh issue list --search`) and comment on a duplicate rather than opening another. Without `auto`, list proposed issues at the check-in for approval; with `auto`, create them.
+For each problem the reviewer left unfixed, search existing issues first (`gh issue list --search`) and comment on a duplicate rather than opening another. Without `auto`, list proposed issues at the check-in for approval; with `auto`, create them.
 
 ### 3. Prepare to ship
 
 Run the repository's complete required gates once, on the final code, including its UI and device checks. This is the one full test.
 
-- **Direct-to-main:** `git fetch` and rebase onto `origin/<default>` before those gates. If the default branch moves afterwards, rebase and rerun what the repository's rules ask for, or all of them when it has none. If a conflict requires choosing between behaviors, stop and report it. Give any conflict resolution you make the same narrow re-check as a fix.
+- **Direct-to-main:** `git fetch` and rebase onto `origin/<default>` before those gates. If the default branch moves afterwards, rebase and rerun what the repository's rules ask for, or all of them when it has none. If a conflict requires choosing between behaviors, stop and report it. Run the tests of the code where you resolved a conflict.
 - **PR:** push the branch normally and invoke the canonical PR skill, passing the spec path or issue number (`Closes #N` for issues). Do not rebase locally.
 
 ### 4. Check-in
@@ -93,6 +88,6 @@ With `auto`, stop the same way only when a risk trigger fires:
 
 ### 6. Report
 
-Report the shipped commit or PR URL, implemented outcome, material spec changes, review and fix-loop results, created issues, verification/gates, and any honest manual verification or blockers. Never claim verification that did not run. For UI changes, include final screenshots of every changed screen (web and/or iOS) in the report.
+Report the shipped commit or PR URL, implemented outcome, material spec changes, review results, created issues, verification/gates, and any honest manual verification or blockers. Never claim verification that did not run. For UI changes, include final screenshots of every changed screen (web and/or iOS) in the report.
 
 Before finishing, stop dev servers and shut down simulators this task started unless the user is still using them.
