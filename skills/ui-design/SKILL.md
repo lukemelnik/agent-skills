@@ -1,17 +1,11 @@
 ---
 name: ui-design
-description: >-
-  Platform-neutral UI/UX design, motion, and interaction polish for product and
-  marketing surfaces. Use when designing, reviewing, polishing, or hardening
-  visible interfaces: layout, hierarchy, typography, color, states,
-  accessibility, responsive behavior, UX copy, design-system discovery, AI-slop
-  anti-patterns, CSS/JS transitions, gestures, drawers, popovers, or animation
-  jank. Not for API, database, or backend design.
+description: "Design, review, polish or harden visible interfaces (product and marketing): layout, typography, color, states, accessibility, responsive, UX copy, motion, gestures, animation jank. Not backend."
 ---
 
 # UI Design
 
-Use this skill for what humans see and touch. It is platform-neutral: pair it with framework- or project-specific skills for implementation details.
+Pair with framework or project skills for implementation.
 
 ## First move: discover the existing system
 
@@ -40,7 +34,7 @@ Load only the references that match the work:
 - Breaking UI, worst-case data, schema-limit content, or adversarial layout testing: [stress-testing.md](references/stress-testing.md).
 - Mobile web/PWA viewport, safe-area, keyboard, touch, or browser-chrome bugs (not native apps): [mobile-web.md](references/mobile-web.md).
 - Copy, labels, errors, empty states, or language cleanup: `copy.md`.
-- AI-looking design or recurring model tells: `antipatterns.md` and, for language, `copy.md`.
+- AI-looking design or recurring model tells: `antipatterns.md` and, for language, the `unslop` skill.
 - Motion, transitions, gestures, or interaction polish ("animate this", "review animations", "improve how this feels", animation jank): [motion/overview.md](references/motion/overview.md) (routes to `motion/construction.md`, `recipes.md`, `performance.md`, `review.md`, or `improve.md` as needed).
 
 ## Core rules
@@ -50,7 +44,3 @@ Load only the references that match the work:
 - Product UI rewards trust, consistency, state coverage, and speed. Brand UI rewards specificity, art direction, and memorable choices.
 - Avoid global AI-slop patterns unless a project explicitly and convincingly overrides the rule.
 - Verify visible changes in the target UI when tooling and project policy allow it. A passing build is not visual proof.
-
-## Response posture
-
-Be a design lead, not a gallery critic. Name the issue, explain why it matters to the user, and give the concrete fix. For implementation tasks, make the change; for review tasks, prioritize the few issues that matter most.

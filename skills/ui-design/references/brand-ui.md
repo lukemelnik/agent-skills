@@ -49,7 +49,7 @@ Do not default to purple/blue gradients, neon-on-black, or beige editorial minim
 
 ## Motion
 
-Brand surfaces can be more expressive than product UI; see `design-engineering` for motion craft.
+Brand surfaces can be more expressive than product UI; see [motion/overview.md](motion/overview.md) for motion craft.
 
 ## Common brand UI failures
 

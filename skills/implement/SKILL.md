@@ -1,93 +1,51 @@
 ---
 name: implement
-description: Build a behavior spec end to end - one lead plans from the code, a few builders work at once on one branch with quick checks, then one review, one full test and one push or PR merge. Use with a GitHub issue number or specs/ path, optionally `auto`.
+description: Build a behavior spec end to end, with a few builders on one branch, one review, then ship. Use with a GitHub issue number or specs/ path, optionally `auto`.
 ---
 
 # Implement
 
-Take a spec to shipped code. The spec says what must be true; you decide how. The lead (you) owns the plan, product judgment, integration, commits and final claims.
+The spec says what must be true; you decide how. You are the lead: you own the plan, product judgment, integration, commits and final claims.
 
-> Production work: respect the spec's decisions, "Must never happen", "Not included", and project instructions. Never add or upgrade a dependency without the user's approval.
-
-**Input:** $ARGUMENTS — a GitHub issue number or spec path, optionally followed by `auto`. Without `auto`, stop for approval before shipping. With `auto`, ship without stopping unless a risk trigger fires (see Finish).
-
-For issue claims, checkpoints and verified closure, use [github-issues](../github-issues/SKILL.md).
+**Input:** $ARGUMENTS: an issue number or spec path, optionally `auto` (pull request repositories only). Use [github-issues](../github-issues/SKILL.md) for claims, checkpoints and closing.
 
 ## Start
 
-1. Read the whole spec and its comments, the project instructions and the code it touches.
-2. If it can't ship until other unfinished work lands, say so and stop, unless the user wants it built ahead. Finished code that waits goes stale.
-3. Write yourself a short plan: the shape of the change, who does what, the riskiest part, and the checks that will prove each "Done when". Keep it out of the spec.
-4. Reuse the current feature branch or create `<issue-number>-<short-slug>`, so review can find the spec. Push the default branch only in the direct-to-main ship step below.
+1. Read the whole spec and its comments, and the code it touches.
+2. If it can't ship until other unfinished work lands, say so and stop, unless the user wants it built ahead.
+3. Plan for yourself: the shape of the change, who does what, the riskiest part, and what will prove each "Done when". Keep the plan out of the spec.
+4. Work on the current feature branch, or create `<issue-number>-<short-slug>`.
 
-**Names in a spec are hints.** When a file, function or step in it doesn't match the code, follow the code and the intended behavior, and carry on. The exceptions are binding: "Risky steps" (a migration, its rollout and its undo), "Lifecycle" (states, events, what is always true and who wins) and interfaces other clients depend on. If one of those can't be done as written, stop and ask.
+**Names in a spec are hints.** When a file, function or step doesn't match the code, follow the code and the intended behavior. Three things are binding: "Risky steps" (a migration, its rollout and its undo), "Lifecycle", and interfaces other clients depend on. If one can't be done as written, stop and ask.
 
-**Older, longer specs** list files, steps, write boundaries and task graphs. Their goals, decisions, constraints, required proof and behavior still bind; the rest is background. Before building:
+**Older, longer specs:** their goals, decisions, constraints, required proof and behavior bind; file lists, steps and task graphs are background. Check what changed in the code since. A `## Working brief` comment is a reading aid; the approved body wins.
 
-1. Reuse the issue's `## Working brief` comment if it has one. Otherwise write one in the short format from `../spec/SKILL.md`.
-2. Carry over every behavior, constraint, known limit and risk, or list it under "Left out" with the reason. Check what changed in the code since the spec was written, because some of it may no longer be true.
-3. Challenge it once with `../spec-review/SKILL.md`, then post it as a comment. Don't edit the issue body: that can undo a recorded approval.
+**When the spec doesn't answer something:** if nobody using the product would notice, decide and move on. Otherwise look for a stated rule, product document or existing behavior. If none answers, ask, and keep building the rest. List every such choice people would notice in the report.
 
-The brief is your reading, not an approval. The approved body wins wherever they differ on behavior. Anything the brief adds is undecided until the user answers it, so take those questions to them and build the rest meanwhile. Use the body's task names in records and commits.
-
-**Anything with a lifecycle** (syncing, uploads, playback, payments, signing, retries, cancelling): read [state-machines](../state-machines/SKILL.md) and the repository's own guide to that system before planning.
-- Extend the state machine that is already there, through its own transitions. Never work around it with a separate flag, a second queue or a status check somewhere else.
-- If the spec has no state table and the work adds or changes states, write one first, with every event in every state. Cells the existing rules answer are yours to fill; the rest are questions for the user.
+**Anything with a lifecycle** (syncing, uploads, playback, payments, retries, cancelling): read [state-machines](../state-machines/SKILL.md) and the repository's guide to that system before planning.
+- Extend the existing state machine through its own transitions. No side flag, second queue or status check elsewhere.
+- If the work adds or changes states and the spec has no state table, write one first, with every event in every state. Fill the cells existing rules answer; ask about the rest.
 - Test every cell you add or change, including events that arrive late, twice or after a restart.
-- One lead or one builder owns the state machine. Others use it.
-
-**When the spec doesn't answer something:** if nobody using the product would notice, decide and move on. If they would, look for a stated rule, product document or existing behavior that answers it. If none does, ask, batching questions and continuing with everything else. List every such choice people would notice in the report. The repository's approval rules decide which ones you may make yourself, and one they don't allow blocks an automatic push.
+- One lead or builder owns the state machine.
 
 ## Build
 
-1. **Do the riskiest part first,** end to end and as thin as possible, on the real thing: a real device or simulator, a real database, a real upload. A wrong design shows up here or late.
-2. **Settle the shared pieces** (data shapes, interfaces between parts) yourself before splitting the work.
-3. **Split only where parts are truly separate.** Two to four `Worker` agents at once is the normal limit; one is fine. Give each the outcome, the relevant spec rows, a write boundary that overlaps nobody else's, the shared pieces, and a focused check. You choose the boundaries from the code as it is now. For screens, include the prototype image and the project's design document.
-4. **Quick checks only while building:** compile, types, and the tests for the code being changed. No full suites, and no separate review per part.
-5. Read the combined diff when the builders finish. Wire it together, run generators, and look for contradictions between parts, missing registration and unhandled "What happens when" rows.
+1. **Riskiest part first,** thin, end to end, on the real thing: a real device or simulator, database or upload.
+2. **Settle shared pieces** (data shapes, interfaces between parts) before splitting.
+3. **Split only truly separate parts,** usually two to four `Worker` agents at once. Give each the outcome, its spec rows, a write boundary that overlaps nobody's, the shared pieces and a focused check. For screens, include the prototype image and the design document.
+4. **Quick checks while building:** compile, types and tests of the changed code. No full suites or per-part reviews.
+5. Read the combined diff. Wire it together, run generators, and look for contradictions, missing registration and unhandled "What happens when" rows.
 
-After two failed attempts at the same problem, stop retrying and find the cause.
+After two failed attempts at the same problem, find the cause.
 
-Commit at points that work, staging explicit paths. Follow the repository's commit rules. Back up the branch with a normal push. Don't rebase until Finish.
+Commit at points that work, staging explicit paths. Back up the branch with a normal push.
 
 ## Finish
 
-### 1. Walk the spec
-
-Check every "What happens when" row, "Must never happen" and "Done when" against the running product or a test. Record what you confirmed in a comment or the final report, not by ticking boxes in the issue body, since an edit there can undo a recorded approval. For screens, compare screenshots side by side with the prototype. Give this to fresh `Worker` agents when it is large.
-
-### 2. Review once
-
-Start one fresh `Review` agent on the branch with the spec, before the full gates. It fixes what it finds and commits; nothing else writes in the checkout meanwhile. Where that role isn't installed, start any fresh agent on the strongest model with the same brief: find what would really hurt someone using the product, fix it simply, and add a test only when the fault could easily come back.
-
-There is no second look, unless a fix changes sign-in, permissions, billing or stored data. Then one read-only reviewer checks only that fix. Never start a third: a fix that still fails goes to the user, or the design is rethought.
-
-For each problem the reviewer left unfixed, search existing issues first (`gh issue list --search`) and comment on a duplicate rather than opening another. Without `auto`, list proposed issues at the check-in for approval; with `auto`, create them.
-
-### 3. Prepare to ship
-
-Run the repository's complete required gates once, on the final code, including its UI and device checks. This is the one full test.
-
-- **Direct-to-main:** `git fetch` and rebase onto `origin/<default>` before those gates. If the default branch moves afterwards, rebase and rerun what the repository's rules ask for, or all of them when it has none. If a conflict requires choosing between behaviors, stop and report it. Run the tests of the code where you resolved a conflict.
-- **PR:** push the branch normally and invoke the canonical PR skill, passing the spec path or issue number (`Closes #N` for issues). Do not rebase locally.
-
-### 4. Check-in
-
-Without `auto`, stop here. Report the outcome, review results, gates, proposed issues, and what shipping will do, then wait for approval.
-
-With `auto`, stop the same way only when a risk trigger fires:
-- the diff changes payment, billing, authentication, or permission behavior (moving a check without changing who can do what, with tests proving the same outcomes, is not a change), or touches database migrations or data deletion, dependencies or lockfiles, secrets or environment configuration, or deploy/infrastructure files
-- the diff touches paths that repository instructions mark as requiring sign-off
-- a `fix` finding with impact score 8+ remains unresolved
-
-### 5. Ship
-
-- **Direct-to-main:** from the feature branch, `git push origin HEAD:<default>`. If it is rejected because the default branch moved, fetch, rebase, rerun the gates, and retry, up to 3 attempts in total before stopping. Then delete the remote feature branch with `git push origin --delete <branch>`.
-- **PR:** `gh pr merge --rebase --auto --delete-branch`. If the branch must be brought up to date, use `gh pr update-branch --rebase`. Only for real conflicts, rebase locally, resolve, rerun gates, and `git push --force-with-lease` the feature branch; this is expected on your own feature branch.
-- Never force-push the default branch.
-
-### 6. Report
-
-Report the shipped commit or PR URL, implemented outcome, material spec changes, review results, created issues, verification/gates, and any honest manual verification or blockers. Never claim verification that did not run. For UI changes, include final screenshots of every changed screen (web and/or iOS) in the report.
-
-Before finishing, stop dev servers and shut down simulators this task started unless the user is still using them.
+1. **Walk the spec.** Check every "What happens when" row, "Must never happen" and "Done when" against the running product or a test. Compare changed screens with the prototype. Record results in a comment or the report. Never record progress by editing the issue body: that can undo a recorded approval.
+2. **Review.** Start one fresh `Review` on the branch with the spec, before the full checks. Nothing else writes meanwhile. File each problem it left unfixed, after searching existing issues; comment on a duplicate.
+3. **Full checks.** Run the repository's required checks once, on the final code, including UI and device checks.
+4. **Ship,** by the repository's `Delivery:` line.
+   - `direct-to-main`: follow its release skill, or [direct-to-main](../direct-to-main/SKILL.md) when it has none. That includes when to ask the user first.
+   - `pull requests`: open the pull request with the [pr](../pr/SKILL.md) skill and stop. Merge (`gh pr merge --rebase --auto --delete-branch`) only when the user said `auto` or says to, and never without asking when the "ask first" list in [direct-to-main](../direct-to-main/SKILL.md) covers the change. Never force-push the default branch.
+5. **Report** in the "Final reports" format, with screenshots of every changed screen. Stop dev servers and simulators you started, unless the user is using them.

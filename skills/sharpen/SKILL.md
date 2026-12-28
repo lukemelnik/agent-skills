@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: "Make a task prompt deeper, not bigger, then rewrite it so the agent prototypes empirical choices and leaves product calls to the user. Use when asked to /sharpen a prompt or task."
+description: "Rewrite a task prompt to be deeper, not bigger, without executing it. Use when asked to /sharpen a prompt or task."
 ---
 
 # Sharpen

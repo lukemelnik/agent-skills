@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: "Teach the expert words for what the user is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use when asked to /reframe or when the user can't quite name what they're building."
+description: "Teach the expert words for what the user is building and rewrite their description with them. Use when asked to /reframe or they can't quite name it."
 ---
 
 # Reframe
@@ -14,6 +14,6 @@ If their description could name more than one problem, first list the two or thr
 3. Name what they didn't mention but should care about.
 4. Rewrite their description with the new words.
 
-Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm.
 
 *Adapted from [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT; see [LICENSE-pstack.txt](LICENSE-pstack.txt)).*

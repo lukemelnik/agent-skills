@@ -1,15 +1,15 @@
 ---
 name: personal-mac-app
-description: Start or extend a personal macOS tool built for the owner's own Macs (menu-bar utilities that replace commercial apps). Use when creating a new personal Mac app, adding its build/install/update flow, registering it for sync across Macs, or setting up its AGENTS.md and issue backlog.
+description: "Start or extend a personal macOS tool for the owner's own Macs (menu-bar utilities replacing commercial apps): project, build/install/update, cross-Mac sync, AGENTS.md, issue backlog."
 ---
 
 # Personal Mac App
 
-A personal tool is a native app for the owner's own Macs, not a product: no App Store, no onboarding, no settings "for later". It replaces only the parts of a commercial app the owner actually uses.
+A personal tool is not a product: no App Store, no onboarding. It replaces only the parts of a commercial app the owner actually uses.
 
-## Source of truth: copy, don't restate
+## Copy, don't restate
 
-This skill holds the pattern, not the files. The newest tool listed in `tool-repos.json` in the dotfiles repository is the reference implementation. Copy its `project.yml`, `Makefile`, `.gitignore`, `AGENTS.md` layout and composition-root structure, and change only names. When a better way is found in one tool, update that tool and the others that need it; change this skill only when the pattern itself changes. Never paste file contents or signing values into this skill.
+The newest tool listed in `tool-repos.json` in the dotfiles repository is the reference implementation. Copy its `project.yml`, `Makefile`, `.gitignore`, `AGENTS.md` layout and composition-root structure, and change only names. A better way goes into the tools that need it; change this skill only when the pattern changes. Never paste file contents or signing values into this skill.
 
 ## The pattern
 
@@ -29,7 +29,7 @@ This skill holds the pattern, not the files. The newest tool listed in `tool-rep
 
 ## Backlog
 
-GitHub issues in the tool's repository are the backlog. Anything not done right away becomes an issue. Follow the `github-issues` skill: parents with native sub-issues for programs, `now` / `next` / `later` labels plus `discussion` for undecided designs, and `Refs #N` in commits.
+The backlog is GitHub issues in the tool's repository; anything not done right away becomes one. Follow the `github-issues` skill.
 
 ## Verifying
 

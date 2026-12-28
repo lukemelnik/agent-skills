@@ -16,7 +16,7 @@ Load the relevant reference for the task. Pre-submission audit lives in [../revi
 |------|-----------|
 | Upload build, TestFlight, App Store release | [references/release-flow.md](release-flow.md) |
 | Submission, review monitoring, encryption/content rights | [references/submission.md](submission.md) |
-| Capture, frame, upload screenshots | [references/screenshots.md](screenshots.md) |
+| Capture and upload screenshots | [references/screenshots.md](screenshots.md) |
 | Name, description, keywords, localizations | [references/metadata.md](metadata.md) |
 | TestFlight groups and testers | [references/testflight.md](testflight.md) |
 | What's New / release notes (incl. from git) | [references/release-notes.md](release-notes.md) |

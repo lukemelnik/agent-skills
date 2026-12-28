@@ -1,16 +1,11 @@
 ---
 name: app-store
-description: >-
-  End-to-end Apple app release and App Store lifecycle for iOS and macOS:
-  App Store Connect CLI (`asc`) operations, code signing/notarization/archiving,
-  pre-submission App Review audits, ASO screenshot production, ethical iOS
-  onboarding flows, and organic-first growth experiments. Paid ads and Apple
-  Search Ads are last-resort and approval-gated.
+description: "Apple release for iOS and macOS: App Store Connect (`asc`), signing, notarization, TestFlight, review audit, screenshots, onboarding, organic growth."
 ---
 
 # App Store & Apple Release
 
-Load only the reference area that matches the task. Do not load the whole bundle up front.
+Load only the area the task needs.
 
 ## Routing
 
@@ -19,7 +14,7 @@ Load only the reference area that matches the task. Do not load the whole bundle
 | App Store Connect CLI (`asc`): upload builds, TestFlight, metadata, localizations, pricing, release notes from git, ASO keyword audits | [references/asc/overview.md](references/asc/overview.md) |
 | Code signing, entitlements, Hardened Runtime, notarization, `xcodebuild archive`/`exportArchive`, DMG/pkg, Sparkle, CI upload | [references/release/overview.md](references/release/overview.md) |
 | Pre-submission App Store Review rejection audit (PASS/FAIL/WARNING checklist) | [references/review/overview.md](references/review/overview.md) |
-| App Store screenshot creative pipeline (benefit discovery, simulator capture, AI portrait panels, normalize to `1290x2796`, QA) | [references/screenshots/overview.md](references/screenshots/overview.md) |
+| App Store screenshots (headlines, simulator captures, one generated wide scene, `slice_panoramic.py`) | [references/screenshots/overview.md](references/screenshots/overview.md) |
 | Ethical iOS onboarding flows, questionnaires, copy, permission priming, paywall-adjacent onboarding | [references/onboarding/overview.md](references/onboarding/overview.md) |
 | Post-launch organic growth strategy, App Store Connect funnel diagnosis, single-variable experiments | [references/growth/overview.md](references/growth/overview.md) |
 
@@ -34,4 +29,4 @@ Load only the reference area that matches the task. Do not load the whole bundle
 ## Bundled Scripts & Assets
 
 - `scripts/collect_release_changes.sh` — collect git commit/file history since last tag for What's New release notes.
-- `scripts/compose.py`, `scripts/generate_frame.py`, `scripts/slice_panoramic.py`, `assets/device_frame.png` — screenshot framing/composition helpers.
+- `scripts/slice_panoramic.py` — cut the wide scene into App Store panels and draw the headlines.

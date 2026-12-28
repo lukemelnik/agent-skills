@@ -48,7 +48,7 @@ Do not polish an incomplete flow. If core states are missing or the interaction 
 - Loading states prevent double-submit when needed.
 - Disabled states explain themselves when the reason is not obvious.
 - Async errors preserve user input and offer recovery.
-- Motion: see `design-engineering`.
+- Motion: see [motion/overview.md](motion/overview.md).
 
 ## Copy polish
 
