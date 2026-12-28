@@ -42,7 +42,7 @@ The brief is your reading, not an approval. The approved body wins wherever they
 
 1. **Do the riskiest part first,** end to end and as thin as possible, on the real thing: a real device or simulator, a real database, a real upload. A wrong design shows up here or late.
 2. **Settle the shared pieces** (data shapes, interfaces between parts) yourself before splitting the work.
-3. **Split only where parts are truly separate.** Two to four `Code` agents at once is the normal limit; one is fine. Give each the outcome, the relevant spec rows, a write boundary that overlaps nobody else's, the shared pieces, and a focused check. You choose the boundaries from the code as it is now. For screens, include the prototype image and the project's design document.
+3. **Split only where parts are truly separate.** Two to four `Worker` agents at once is the normal limit; one is fine. Give each the outcome, the relevant spec rows, a write boundary that overlaps nobody else's, the shared pieces, and a focused check. You choose the boundaries from the code as it is now. For screens, include the prototype image and the project's design document.
 4. **Quick checks only while building:** compile, types, and the tests for the code being changed. No full suites, and no separate review per part.
 5. Read the combined diff when the builders finish. Wire it together, run generators, and look for contradictions between parts, missing registration and unhandled "What happens when" rows.
 
@@ -54,7 +54,7 @@ Commit at points that work, staging explicit paths. Follow the repository's comm
 
 ### 1. Walk the spec
 
-Check every "What happens when" row, "Must never happen" and "Done when" against the running product or a test. Record what you confirmed in a comment or the final report, not by ticking boxes in the issue body, since an edit there can undo a recorded approval. For screens, compare screenshots side by side with the prototype. Give this to fresh `Verify` agents when it is large.
+Check every "What happens when" row, "Must never happen" and "Done when" against the running product or a test. Record what you confirmed in a comment or the final report, not by ticking boxes in the issue body, since an edit there can undo a recorded approval. For screens, compare screenshots side by side with the prototype. Give this to fresh `Worker` agents when it is large.
 
 ### 2. Review once
 
